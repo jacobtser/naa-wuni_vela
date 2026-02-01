@@ -1,0 +1,30 @@
+[
+  {
+    "order_id": "NWV-1769976644167-ZGTMC7",
+    "order_date": "2026-02-01T20:10:44.167Z",
+    "customer_name": "Jacob Tser Doku",
+    "customer_email": "jacobtser20@gmail.com",
+    "customer_phone": "055 949 900 7",
+    "customer_location": "Hawthone ST GX-0898-4391\nKNUST , Brunei Hostel, KNUST",
+    "special_instructions": "",
+    "items": [
+      {
+        "productId": "shea-butter-250g",
+        "productName": "Pure Shea Butter (250g)",
+        "quantity": 14,
+        "price": 250,
+        "subtotal": 3500
+      },
+      {
+        "productId": "shea-butter-500g",
+        "productName": "Pure Shea Butter (500g)",
+        "quantity": 31,
+        "price": 450,
+        "subtotal": 13950
+      }
+    ],
+    "total_amount": 17450,
+    "status": "pending",
+    "timestamp": 1769976645778
+  }
+]

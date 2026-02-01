@@ -1,0 +1,731 @@
+/* ==========================================
+   ENHANCED RESPONSIVE DESIGN
+   ========================================== */
+
+/* Extra Large Screens (1440px and above) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1400px;
+  }
+  
+  .hero-title {
+    font-size: 5rem;
+  }
+  
+  .section {
+    padding: 6rem 0;
+  }
+}
+
+/* Large Screens (1024px to 1439px) */
+@media (max-width: 1439px) and (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    padding: 0 2rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets (768px to 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .nav-menu {
+    gap: 1rem;
+  }
+  
+  .nav-link {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Landscape (576px to 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+  .hero-title {
+    font-size: 2.75rem;
+  }
+  
+  .section-title {
+    font-size: 2.25rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .about-content,
+  .contact-content {
+    gap: 2rem;
+  }
+}
+
+/* Mobile Portrait (320px to 575px) */
+@media (max-width: 575px) {
+  html {
+    font-size: 14px;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .hero {
+    min-height: 80vh;
+    padding-top: 70px;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .section {
+    padding: 3rem 0;
+  }
+  
+  .section-header {
+    margin-bottom: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .product-card {
+    margin: 0 auto;
+    max-width: 320px;
+  }
+  
+  .logo-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .company-name {
+    font-size: 1.5rem;
+  }
+  
+  .footer-logo-container {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .footer-company-name {
+    font-size: 2rem;
+  }
+}
+
+/* Very Small Phones (max-width: 320px) */
+@media (max-width: 320px) {
+  html {
+    font-size: 13px;
+  }
+  
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  
+  .cta-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .logo-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Height-based adjustments for mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero {
+    min-height: 120vh;
+  }
+  
+  .hero-content {
+    padding: 4rem 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .navbar,
+  .theme-toggle,
+  .hamburger,
+  .back-to-top,
+  .hero-background-slider,
+  .hero-overlay {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .container {
+    max-width: 100% !important;
+  }
+  
+  .section {
+    padding: 2rem 0 !important;
+    page-break-inside: avoid;
+  }
+  
+  a {
+    color: black !important;
+    text-decoration: underline !important;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .product-card:hover {
+    transform: none;
+  }
+  
+  .nav-link:hover {
+    transform: none;
+  }
+  
+  .cta-button:hover {
+    transform: none;
+  }
+  
+  /* Increase tap targets for mobile */
+  .nav-link {
+    padding: 1rem;
+  }
+  
+  .cta-button {
+    padding: 1.25rem 2.5rem;
+  }
+  
+  input,
+  textarea,
+  button {
+    font-size: 16px; /* Prevents zoom on focus in iOS */
+  }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .hero-slide {
+    transition: none;
+  }
+}
+
+/* Dark Mode Preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body:not([data-theme]) {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #FFD700;
+    --text-primary: #000000;
+    --bg-primary: #FFFFFF;
+  }
+  
+  [data-theme="dark"] {
+    --primary-color: #FFD700;
+    --text-primary: #FFFFFF;
+    --bg-primary: #000000;
+  }
+}
+
+
+/* ==========================================
+   ENHANCED RESPONSIVE DESIGN FOR TEAM CARDS
+   ========================================== */
+
+/* Mobile Landscape (576px to 767px) - Team adjustments */
+@media (max-width: 767px) and (min-width: 576px) {
+    .team-grid,
+    .supporters-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.25rem !important;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 300px;
+        padding: 0.75rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 130px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 85px !important;
+        height: 85px !important;
+    }
+    
+    .team-member-info h4,
+    .supporter-info h4 {
+        font-size: 1rem;
+    }
+    
+    .team-member-role,
+    .supporter-role {
+        font-size: 0.8rem !important;
+        padding: 0.25rem 0.6rem;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Mobile Portrait (320px to 575px) - Compact team cards */
+@media (max-width: 575px) {
+    .team-grid,
+    .supporters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 280px;
+        max-width: 280px;
+        margin: 0 auto 1.25rem;
+        padding: 0.75rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 120px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .team-member-info,
+    .supporter-info {
+        padding: 0.5rem !important;
+    }
+    
+    .team-member-info h4,
+    .supporter-info h4 {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+    
+    .team-member-role,
+    .supporter-role {
+        font-size: 0.75rem !important;
+        padding: 0.2rem 0.5rem;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+        padding: 0;
+    }
+}
+
+/* Very Small Phones (max-width: 320px) */
+@media (max-width: 320px) {
+    .team-grid,
+    .supporters-grid {
+        max-width: 280px;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 260px;
+        max-width: 260px;
+        padding: 0.5rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 110px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* Tablet adjustments for hero section */
+@media (max-width: 1023px) {
+    .hero-slide {
+        transition: opacity 0.8s ease-in-out !important;
+    }
+    
+    .hero-slide.active {
+        opacity: 1 !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* Height-based adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .team-member-card,
+    .supporter-card {
+        min-height: 250px;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 100px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+}
+
+/* Print styles for team cards */
+@media print {
+    .team-member-card,
+    .supporter-card {
+        break-inside: avoid;
+        min-height: auto;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        animation: none !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+    
+    .team-member-card:hover,
+    .supporter-card:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .team-member-card:hover,
+    .supporter-card:hover,
+    .product-card:hover {
+        transform: none;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        animation: none;
+    }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+    .team-member-card,
+    .supporter-card {
+        border: 2px solid var(--text-primary) !important;
+    }
+    
+    .team-member-card::before,
+    .supporter-card::before {
+        height: 3px;
+        background: var(--text-primary) !important;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .team-member-card,
+    .supporter-card,
+    .product-card {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .team-member-card:hover .team-member-image img,
+    .supporter-card:hover .supporter-image img {
+        transform: none !important;
+    }
+    
+    .hero-slide {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .hero-slide.active {
+        opacity: 1 !important;
+    }
+}
+
+/* ==========================================
+   ENHANCED RESPONSIVE DESIGN FOR TEAM CARDS
+   ========================================== */
+
+/* Mobile Landscape (576px to 767px) - Team adjustments */
+@media (max-width: 767px) and (min-width: 576px) {
+    .team-grid,
+    .supporters-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.25rem !important;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 300px;
+        padding: 0.75rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 130px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 85px !important;
+        height: 85px !important;
+    }
+    
+    .team-member-info h4,
+    .supporter-info h4 {
+        font-size: 1rem;
+    }
+    
+    .team-member-role,
+    .supporter-role {
+        font-size: 0.8rem !important;
+        padding: 0.25rem 0.6rem;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Mobile Portrait (320px to 575px) - Compact team cards */
+@media (max-width: 575px) {
+    .team-grid,
+    .supporters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 280px;
+        max-width: 280px;
+        margin: 0 auto 1.25rem;
+        padding: 0.75rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 120px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .team-member-info,
+    .supporter-info {
+        padding: 0.5rem !important;
+    }
+    
+    .team-member-info h4,
+    .supporter-info h4 {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+    
+    .team-member-role,
+    .supporter-role {
+        font-size: 0.75rem !important;
+        padding: 0.2rem 0.5rem;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+        padding: 0;
+    }
+}
+
+/* Very Small Phones (max-width: 320px) */
+@media (max-width: 320px) {
+    .team-grid,
+    .supporters-grid {
+        max-width: 280px;
+    }
+    
+    .team-member-card,
+    .supporter-card {
+        min-height: 260px;
+        max-width: 260px;
+        padding: 0.5rem;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 110px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    
+    .team-member-bio,
+    .supporter-bio {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* Tablet adjustments for hero section */
+@media (max-width: 1023px) {
+    .hero-slide {
+        transition: opacity 0.8s ease-in-out !important;
+    }
+    
+    .hero-slide.active {
+        opacity: 1 !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* Height-based adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .team-member-card,
+    .supporter-card {
+        min-height: 250px;
+    }
+    
+    .team-member-image,
+    .supporter-image {
+        height: 100px !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+}
+
+/* Print styles for team cards */
+@media print {
+    .team-member-card,
+    .supporter-card {
+        break-inside: avoid;
+        min-height: auto;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .team-member-image img,
+    .supporter-image img {
+        animation: none !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+    
+    .team-member-card:hover,
+    .supporter-card:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+    .team-member-card,
+    .supporter-card {
+        border: 2px solid var(--text-primary) !important;
+    }
+    
+    .team-member-card::before,
+    .supporter-card::before {
+        height: 3px;
+        background: var(--text-primary) !important;
+    }
+}
+
+/* Hero immediate load on mobile */
+@media (max-width: 768px) {
+    .hero-slide:first-child {
+        opacity: 1 !important;
+        animation: none !important;
+    }
+}

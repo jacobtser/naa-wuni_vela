@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Naa-Wuni Vela</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/logo.jpeg" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- Header -->
+      <header class="admin-header">
+        <h1>
+          <i class="fas fa-chart-line"></i>
+          Naa-Wuni Vela Admin Dashboard
+        </h1>
+        <div class="header-actions">
+          <a href="../index.html" class="btn btn-secondary">
+            <i class="fas fa-home"></i> View Site
+          </a>
+          <a href="../order.html" class="btn btn-secondary">
+            <i class="fas fa-shopping-cart"></i> Order Page
+          </a>
+          <button id="refreshBtn" class="btn btn-primary">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <h3>Total Orders</h3>
+          <div class="stat-value" id="totalOrders">0</div>
+          <p>All time orders</p>
+        </div>
+
+        <div class="stat-card pending">
+          <h3>Pending Orders</h3>
+          <div class="stat-value" id="pendingOrders">0</div>
+          <p>Awaiting confirmation</p>
+        </div>
+
+        <div class="stat-card revenue">
+          <h3>Total Revenue</h3>
+          <div class="stat-value" id="totalRevenue">GHc 0.00</div>
+          <p>Gross revenue</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Last Updated</h3>
+          <div class="stat-value" id="lastUpdated">Just now</div>
+          <p id="updateTime">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <section class="filters-section">
+        <div class="filter-group">
+          <div class="filter-item">
+            <label for="searchInput">
+              <i class="fas fa-search"></i> Search Orders
+            </label>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by order ID, name, email, or phone..."
+            />
+          </div>
+
+          <div class="filter-item">
+            <label for="statusFilter">
+              <i class="fas fa-filter"></i> Filter by Status
+            </label>
+            <select id="statusFilter">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Table -->
+      <section class="orders-section">
+        <h2>
+          <i class="fas fa-list-alt"></i>
+          Recent Orders
+          <span
+            id="loading"
+            style="
+              display: none;
+              margin-left: 10px;
+              font-size: 0.9rem;
+              color: #666;
+            "
+          >
+            <i class="fas fa-spinner fa-spin"></i> Loading...
+          </span>
+        </h2>
+
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable">
+            <!-- Orders will be loaded here -->
+            <tr>
+              <td colspan="8" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading orders...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pagination-info" id="pageInfo">
+            Page 1 of 1 (0 orders)
+          </div>
+          <div class="pagination-controls">
+            <button id="prevPage" class="pagination-btn" disabled>
+              <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button id="nextPage" class="pagination-btn" disabled>
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="admin.js"></script>
+
+    <script>
+      // Update last updated time
+      function updateLastUpdated() {
+        const now = new Date();
+        document.getElementById("lastUpdated").textContent = "Just now";
+        document.getElementById("updateTime").textContent =
+          now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      // Update every minute
+      setInterval(updateLastUpdated, 60000);
+      updateLastUpdated();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+	"geolocation": {
+		"data": {
+			"city": "Kumasi",
+			"country": {
+				"code": "GH",
+				"name": "Ghana"
+			},
+			"subdivision": {
+				"code": "AH",
+				"name": "Ashanti Region"
+			},
+			"timezone": "Africa/Accra",
+			"latitude": 6.6816,
+			"longitude": -1.6221
+		},
+		"timestamp": 1769967893831
+	}
+}
